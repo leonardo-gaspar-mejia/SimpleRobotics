@@ -1,24 +1,25 @@
 # Documentación de SimpleRobotics
-**Versión documentada:** 1.0.5.2
+**Versión documentada:** 1.0.5.3
 
-**Toolbox MATLAB de referencia:** Dr. César A. Chávez Olivares 
+**Toolbox MATLAB de referencia:** Dr. César A. Chávez Olivares
 
 **Traducción y desarrollo en Python:** Ing. Leonardo Andrey Gaspar Mejía
 
 ## 1. Propósito
+
 SimpleRobotics es una biblioteca educativa diseñada para el estudio y análisis de transformaciones homogéneas, orientación, cinemática directa y la representación gráfica de mecanismos robóticos en un entorno 3D. A diferencia de otras herramientas que automatizan la generación de cadenas cinemáticas (como las basadas estrictamente en parámetros de Denavit-Hartenberg), SimpleRobotics permite al usuario construir modelos definiendo las transformaciones de manera explícita entre eslabones y sistemas de coordenadas.
 
 Esta flexibilidad en la organización geométrica facilita la descripción de cadenas seriales complejas y la visualización de diagramas cinemáticos generales. Además, ofrece herramientas para representar los elementos del robot mediante primitivas geométricas (líneas, cilindros, prismas), sistemas de coordenadas o mallas STL.
 
 La biblioteca también incorpora `RobotScene`, una herramienta para construir escenas tridimensionales con jerarquías de sistemas de referencia y mallas STL, actualizar las transformaciones de sus elementos y visualizar la escena de forma interactiva mediante PyVista. Esta funcionalidad permite representar cambios de configuración de un manipulador; la versión incluida no implementa un controlador temporal ni reproducción automática de trayectorias.
 
-El desarrollo de la versión en Python toma como base la toolbox Simple Robotics Toolbox 1.0.5v publicada el 11 de oct 2026 creada por el Dr. César A. Chávez-Olivares. El objetivo principal es preservar su enfoque didáctico y convenciones de uso. Se recomienda verificar los resultados de cada función de manera aislada antes de asumir una equivalencia numérica completa con la versión original de MATLAB en casos complejos.
+El desarrollo de la versión en Python toma como base la toolbox Simple Robotics Toolbox 1.0.5v, publicada el 11 de octubre de 2026 y creada por el Dr. César A. Chávez-Olivares. El objetivo principal es preservar su enfoque didáctico y sus convenciones de uso. Se recomienda verificar los resultados de cada función de manera aislada antes de asumir una equivalencia numérica completa con la versión original de MATLAB en casos complejos.
 
 **Liga de referencia de la Toolbox original:** https://la.mathworks.com/matlabcentral/fileexchange/80137-simple-robotics-toolbox
 
-## 1.2. Contacto, consultas y reporte de errores
+## 1.1. Contacto, consultas y reporte de errores
 
-Si tienes dudas sobre la instalación, el uso de SimpleRobotics o el comportamiento de alguna función, puedes ponerte en contacto con el responsable de la adaptación a Python mediante los siguientes correos electrónicos:
+Si tienes dudas sobre la instalación, el uso de SimpleRobotics o el comportamiento de alguna función, puedes ponerte en contacto con el responsable de la adaptación a Python mediante el siguiente correo electrónico:
 
 - **Correo de contacto:** leogasmejob@gmail.com
 
@@ -57,19 +58,39 @@ python -m pip install .
 
 Los comandos utilizan el intérprete asociado al ejecutable `python` de la terminal. Comprueba que VS Code o Jupyter utilicen ese mismo intérprete.
 
-### 2.2 Instalación desde PyPI 
+### 2.2 Instalación desde PyPI
+
+Para instalar la versión publicada del paquete, ejecuta:
 
 ```bash
-python pip install simplerobotics
+python -m pip install simplerobotics
 ```
 
-### 2.3 El proyecto declara las siguientes dependencias:
+### 2.3 Dependencias
+
+El proyecto declara las siguientes dependencias:
 
 - **NumPy:** operaciones matriciales y cálculos numéricos.
 - **Matplotlib:** representación gráfica bidimensional y tridimensional.
 - **SymPy:** operaciones y expresiones simbólicas.
 - **Trimesh:** lectura y manipulación de mallas STL y gestión del grafo de transformaciones de las escenas.
 - **PyVista:** representación interactiva de escenas tridimensionales y actualización de actores gráficos.
+
+### 2.4 Pruebas automatizadas
+
+Para instalar también las dependencias de desarrollo, incluida `pytest`, ejecuta desde la carpeta raíz del proyecto:
+
+```bash
+python -m pip install -e ".[dev]"
+```
+
+Para ejecutar las pruebas automatizadas:
+
+```bash
+python -m pytest -v
+```
+
+Las pruebas verifican el comportamiento de las funciones y la disponibilidad de los elementos de la API pública. El número de pruebas puede cambiar conforme se incorporen nuevas validaciones.
 
 ## 3. Estructura del Proyecto
 
@@ -78,7 +99,6 @@ El código fuente está estructurado de la siguiente manera:
 ```text
 SimpleRobotics/
 ├── pyproject.toml
-├── setup.py
 ├── README.md
 ├── Documentacion.md
 ├── src/
@@ -89,6 +109,10 @@ SimpleRobotics/
 │       ├── formatting.py
 │       ├── animation.py
 │       └── RobotRR.py
+├── tests/
+│   ├── test_api_exports.py
+│   └── referencias/
+│       └── octave_ref.json
 └── ejemplos/
     └── STL_RR/
         ├── Robot_2gdl_planar-Base.STL
@@ -97,7 +121,7 @@ SimpleRobotics/
         └── Robot_2gdl_planar-Actuador.STL
 ```
 
-Los módulos `transforms.py`, `plotting.py` y `formatting.py` concentran las funciones matemáticas, gráficas y de presentación de matrices. `animation.py` contiene la clase `RobotScene`, mientras que `RobotRR.py` incluye funciones específicas para construir y actualizar la representación del manipulador RR.
+Los módulos `transforms.py`, `plotting.py` y `formatting.py` concentran las funciones matemáticas, gráficas y de presentación de matrices. `animation.py` contiene la clase `RobotScene`, mientras que `RobotRR.py` incluye funciones específicas para construir y actualizar la representación del manipulador RR. La carpeta `tests/` contiene las pruebas automatizadas y los archivos de referencia utilizados durante la validación.
 
 ---
 
@@ -111,9 +135,9 @@ Por defecto, las funciones trigonométricas y geométricas asumen que los ángul
 
 Las funciones espaciales se dividen en dos grupos principales:
 
-*   **Rotaciones puras (3x3):** `rotx3`, `roty3`, `rotz3`.
+* **Rotaciones puras (3x3):** `rotx3`, `roty3`, `rotz3`.
 
-*   **Transformaciones homogéneas (4x4):** `rotx`, `roty`, `rotz` (rotaciones integradas en 4x4) y `trans` (traslación).
+* **Transformaciones homogéneas (4x4):** `rotx`, `roty`, `rotz` (rotaciones integradas en 4x4) y `trans` (traslación).
 
 En Python (mediante NumPy), el operador recomendado para la multiplicación de matrices es `@`. **Atención:** El orden de la multiplicación es crítico (`A @ B ≠ B @ A`).
 
@@ -125,7 +149,6 @@ import numpy as np
 from SimpleRobotics import rotz, trans
 
 # Compone una rotación en Z y una traslación. En vectores columna, el factor derecho actúa primero.
-
 H = rotz(np.pi / 4) @ trans(0.2, 0.0, 0.1)
 ```
 
@@ -150,7 +173,30 @@ En esta composición, el factor de la derecha actúa primero sobre los puntos re
 
 ## 5. Referencia de Funciones: Transformaciones y Orientación
 
-Estas funciones residen en `transforms.py`. Se pueden importar desde `SimpleRobotics`; también es posible importar `christoffel` directamente desde `SimpleRobotics.transforms`.
+Estas funciones residen principalmente en `transforms.py`. Las funciones públicas se pueden importar desde el paquete `SimpleRobotics`.
+
+### 5.1 API pública e importaciones
+
+La lista de elementos que forman parte de la API pública se define en `__all__`, dentro de `SimpleRobotics/__init__.py`. Los nombres incluidos en esa lista están disponibles al importar desde el paquete principal. Los auxiliares internos cuyos nombres comienzan con `_` no forman parte de la API pública.
+
+**Ejemplo de importación:**
+
+```python
+from SimpleRobotics import (
+    trans,
+    rotz,
+    RPY,
+    matriz_a_texto,
+    DK_RR,
+    IK_RR,
+    RobotScene,
+    Renderiza_Robot_RR,
+    actualizar_pose_robot_rr,
+    christoffel,
+)
+```
+
+También es posible importar directamente desde el módulo que contiene una función. Por ejemplo, `RobotScene` se encuentra en `SimpleRobotics.animation`, mientras que `christoffel` se encuentra en `SimpleRobotics.transforms`.
 
 | Función | Descripción y Uso |
 | :--- | :--- |
@@ -174,7 +220,7 @@ Estas funciones residen en `transforms.py`. Se pueden importar desde `SimpleRobo
 | `Quaternions(H)` | Calcula los cuatro componentes del cuaternión a partir de la submatriz de rotación de `H` (admite **3x3** o **4x4**). La fórmula actual puede ser problemática cerca de rotaciones de 180 grados. |
 | `Axis2Quaternions(Lambda, theta)` | Convierte una representación eje-ángulo en cuatro componentes de cuaternión. `Lambda` debe ser un eje unitario de tres componentes; conserva la convención de signo propia de la implementación (`e1 = -cos(theta/2)`). |
 | `ejes(MatA, t)` | Devuelve cuatro puntos homogéneos: origen y extremos de los ejes X, Y y Z de una transformación **4x4**. No los dibuja por sí sola. |
-| `christoffel(M, q, i, j, k)` | Calcula un símbolo de Christoffel con matrices/vectores de SymPy. Los índices `i`, `j` y `k` siguen numeración desde **1**, como en MATLAB. Importar con `from SimpleRobotics.transforms import christoffel`. |
+| `christoffel(M, q, i, j, k)` | Calcula un símbolo de Christoffel con matrices/vectores de SymPy. Los índices `i`, `j` y `k` siguen numeración desde **1**, como en MATLAB. Se puede importar desde `SimpleRobotics` o desde `SimpleRobotics.transforms`. |
 
 > **Convención y singularidades:** `Rot_RPY(phi, theta, psi)` construye `Rz(phi) @ Ry(theta) @ Rx(psi)` y `RPY(H)` devuelve la terna en ese mismo orden `(phi, theta, psi)`. No debe suponerse que esa terna coincide con el orden usado por otra biblioteca bajo las etiquetas `roll, pitch, yaw`; comprueba la convención antes de intercambiar datos. La extracción también tiene singularidades cuando el ángulo intermedio se aproxima a ±π/2, y `Quaternions(H)` merece pruebas adicionales cerca de rotaciones de 180 grados.
 
@@ -190,17 +236,13 @@ import sympy as sp
 from SimpleRobotics import rotz, rotx, trans, matriz_a_texto
 
 # 1. Declarar variables simbólicas
-
 theta1, d1, a1, alpha1 = sp.symbols('theta1 d1 a1 alpha1')
 
-# 2. Generar transformación genérica (e.g., convención de Denavit-Hartenberg estándar)
-
+# 2. Generar transformación genérica (convención de Denavit-Hartenberg estándar)
 A1 = rotz(theta1) @ trans(a1, 0, d1) @ rotx(alpha1)
 
 # 3. Presentar en pantalla la matriz resultante de forma comprensible
-
 print("Matriz de Transformación Simbólica A1:")
-
 print(matriz_a_texto(A1))
 ```
 
@@ -238,15 +280,15 @@ velocidades_x = derivada_numerica_central(posiciones_x, tiempos)
 print(velocidades_x[:5])
 ```
 
-`derivada_numerica_central` calcula diferencias centrales en las muestras interiores. En la implementación actual, los extremos copian el valor derivado de la muestra adyacente; no se calcula allí una diferencia unilateral independiente. La interpolación cúbica también requiere corrección y pruebas adicionales: durante la revisión, un caso con duración `t_f - t_i = 2` y velocidades de extremo distintas de cero no alcanzó la posición final solicitada. Consulta `INFORME_VERIFICACION_EJEMPLOS.md` para el detalle.
+`derivada_numerica_central` calcula diferencias centrales en las muestras interiores. En la implementación actual, los extremos copian el valor derivado de la muestra adyacente; no se calcula allí una diferencia unilateral independiente. La interpolación cúbica también requiere corrección y pruebas adicionales: durante la revisión, un caso con duración `t_f - t_i = 2` y velocidades de extremo distintas de cero no alcanzó la posición final solicitada. Esta observación debe considerarse al utilizar las funciones de interpolación cúbica y al diseñar aplicaciones que dependan de sus condiciones de frontera.
 
 ## 7. Formato y Visualización de Matrices en Texto
 
 El módulo `formatting.py` incluye herramientas útiles para la depuración y la presentación de datos, especialmente útiles cuando se trabaja con matrices simbólicas de SymPy o arreglos numéricos con muchos decimales.
 
-*   `matriz_a_texto(matriz, precision=4)`: Devuelve una cadena de texto formateada y alineada de la matriz.
+* `matriz_a_texto(matriz, precision=4)`: Devuelve una cadena de texto formateada y alineada de la matriz.
 
-*   `mostrar_matriz(matriz, precision=4)`: Imprime directamente en consola el resultado de `matriz_a_texto`.
+* `mostrar_matriz(matriz, precision=4)`: Imprime directamente en consola el resultado de `matriz_a_texto`.
 
 **Ejemplo de uso:**
 
@@ -254,7 +296,6 @@ El módulo `formatting.py` incluye herramientas útiles para la depuración y la
 from SimpleRobotics import trans, mostrar_matriz
 
 T = trans(1.23456, 9.87654, 0.0)
-
 mostrar_matriz(T, precision=2)
 ```
 
@@ -293,7 +334,7 @@ En la mayoría de estas funciones, el parámetro `K` u `H` representa una matriz
 | `flecha(K, alto, color, ax=None)` | Representa gráficamente un vector (eje) mediante un cilindro coronado por un cono. |
 | `esfera(K, radio, color, ax=None)` | Coloca una esfera de tamaño `radio` en el origen del sistema descrito por `K`. |
 | `gripper(H, L, lw, ax=None)` | Dibuja una abstracción geométrica de un efector final (pinza). |
-| `prisma_rectangular(K, ancho_x, largo_y, alto_z, ...)`| Dibuja un paralelepípedo sólido. `prisma_rectangularC` y `prisma_rectangularC2` ofrecen variantes de color y transparencia. |
+| `prisma_rectangular(K, ancho_x, largo_y, alto_z, ...)` | Dibuja un paralelepípedo sólido. `prisma_rectangularC` y `prisma_rectangularC2` ofrecen variantes de color y transparencia. |
 | `piramide(K, alto, lado, color, ax=None)` | Crea una pirámide de base cuadrada. |
 | `DibujaPlano(LX, LY, K, nalpha, ax=None)` | Crea una superficie plana rectangular en la orientación definida. |
 | `linea_punteada(po, pf, ax=None)` | Similar a `eslabon`, pero con estilo de trazo discontinuo. |
@@ -448,7 +489,7 @@ scene.show()
 
 El módulo `RobotRR.py` contiene funciones para cargar los modelos STL y construir una escena del manipulador planar de dos articulaciones rotacionales (RR). Las funciones principales también se importan desde `SimpleRobotics`.
 
-**`Renderiza_Robot_RR(theta1, theta2, carpeta_stl, mostrar=True, mostrar_link2=False, window_size=(1000, 750))`**
+**`Renderiza_Robot_RR(theta1, theta2, carpeta_stl, mostrar=True, window_size=(1000, 750))`**
 
 Construye la escena tridimensional del robot RR a partir de sus archivos STL. Los ángulos `theta1` y `theta2` se expresan en radianes. `carpeta_stl` debe apuntar al directorio que contiene los siguientes archivos:
 
@@ -457,7 +498,7 @@ Construye la escena tridimensional del robot RR a partir de sus archivos STL. Lo
 - `Robot_2gdl_planar-Eslabon2.STL`
 - `Robot_2gdl_planar-Actuador.STL`
 
-El parámetro `mostrar` controla si se abre la ventana al construir la escena. `mostrar_link2` permite visualizar el STL del segundo eslabón; por defecto no se dibuja. La función devuelve una tupla `(scene, H02)`, donde `scene` es el objeto `RobotScene` y `H02` es la transformación homogénea del extremo del manipulador.
+La función carga e incorpora los cuatro archivos STL a la escena: base, primer eslabón, segundo eslabón y actuador. El parámetro mostrar controla si se abre la ventana al construir la escena. La función devuelve una tupla (scene, H02), donde scene es el objeto RobotScene y H02 es la transformación homogénea del extremo del manipulador.
 
 **`actualizar_pose_robot_rr(scene, theta1, theta2)`**
 
@@ -491,7 +532,7 @@ H02 = actualizar_pose_robot_rr(
 scene.show()
 ```
 
-`Renderiza_Robot_RR` carga los cuatro archivos STL indicados, aunque `mostrar_link2=False` mantiene oculto el STL del segundo eslabón. Por ello, los cuatro archivos deben estar disponibles en el directorio indicado.
+Los cuatro archivos STL deben estar disponibles en el directorio indicado. Todos se cargan y se incorporan a la escena durante la construcción del robot.
 
 ## 9. Ejemplo especializado: orientación RPY
 
@@ -519,22 +560,18 @@ La presente documentación ilustra las capacidades de SimpleRobotics en su versi
 
 Recomendaciones críticas antes de su uso en plataformas físicas (robots reales) o simulaciones industriales complejas:
 
-1.  **Tipado Dinámico:** Python no restringe los tipos de entrada. Cerciórese de no enviar un vector donde se espera una matriz o viceversa.
-
-2.  **Unidades:** Verifique constantemente el uso de grados versus radianes, y la coherencia de unidades de longitud (metros o milímetros) entre funciones.
-
-3.  **Límites Trigonométricos:** Implemente casos de prueba (Unit Tests) cerca de las fronteras de singularidad.
-
-4.  **Desviación de MATLAB:** Aunque esta librería es una adaptación, el comportamiento de coma flotante y manejo numérico de SymPy/NumPy puede diferir marginalmente respecto a las funciones análogas en el núcleo de MATLAB.
-
-5.  **Ejemplos de Referencia:** Para observar una gama mucho más extensa de modelos cinemáticos, animaciones avanzadas y aplicaciones de la librería en manipuladores industriales concretos, se remite al usuario a los **scripts de ejemplo incluidos en la Toolbox original de MATLAB del Dr. Chávez Olivares**. Dichos ejemplos sirven como guía arquitectónica para estructurar simulaciones complejas en la variante Python.
+1. **Tipado Dinámico:** Python no restringe los tipos de entrada. Cerciórate de no enviar un vector donde se espera una matriz o viceversa.
+2. **Unidades:** Verifica constantemente el uso de grados versus radianes, y la coherencia de unidades de longitud (metros o milímetros) entre funciones.
+3. **Límites Trigonométricos:** Implementa casos de prueba (*unit tests*) cerca de las fronteras de singularidad.
+4. **Desviación de MATLAB:** Aunque esta librería es una adaptación, el comportamiento de coma flotante y manejo numérico de SymPy/NumPy puede diferir marginalmente respecto a las funciones análogas en el núcleo de MATLAB.
+5. **Ejemplos de Referencia:** Para observar una gama mucho más extensa de modelos cinemáticos, animaciones avanzadas y aplicaciones de la librería en manipuladores industriales concretos, se remite al usuario a los **scripts de ejemplo incluidos en la Toolbox original de MATLAB del Dr. Chávez Olivares**. Dichos ejemplos sirven como guía arquitectónica para estructurar simulaciones complejas en la variante Python.
 
 ---
 
 ## 11. Créditos y autoría
 
-*   **Autor de la Toolbox original en MATLAB:** Dr. César A. Chávez-Olivares.
+* **Autor de la Toolbox original en MATLAB:** Dr. César A. Chávez-Olivares.
 
-*   **Desarrollo, adaptación, y traducción a Python:** Ing. Leonardo Andrey Gaspar Mejía.
+* **Desarrollo, adaptación y traducción a Python:** Ing. Leonardo Andrey Gaspar Mejía.
 
 Este proyecto reconoce la toolbox MATLAB original como referencia y presenta su adaptación en Python con fines educativos. Antes de redistribuir el código o la documentación derivados, conserva los avisos de autoría y revisa la licencia y los términos de uso aplicables a la obra original.

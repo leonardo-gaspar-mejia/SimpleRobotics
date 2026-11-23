@@ -1,6 +1,6 @@
 # SimpleRobotics
 **Biblioteca educativa de robótica en Python**  
-**Versión:** 1.0.5.2
+**Versión:** 1.0.5.3
 
 ## Español
 

@@ -88,7 +88,6 @@ def Renderiza_Robot_RR(
     carpeta_stl: str | Path,
     *,
     mostrar: bool = True,
-    mostrar_link2: bool = False,
     window_size: tuple[int, int] = (1000, 750),
 ) -> tuple[RobotScene, np.ndarray]:
     """Construye la escena 3D del robot RR a partir de sus archivos STL."""
@@ -101,54 +100,25 @@ def Renderiza_Robot_RR(
         "Actuador": "Robot_2gdl_planar-Actuador.STL",
     }
 
-    mallas = {
-        nombre: _cargar_stl(carpeta / archivo)
-        for nombre, archivo in archivos.items()
-    }
+    mallas = {nombre: _cargar_stl(carpeta / archivo) for nombre, archivo in archivos.items()}
 
     locales, H02 = _matrices_robot_rr(theta1, theta2)
 
-    scene = RobotScene(
-        window_size=window_size,
-        background="white",
-        axes=True,
-        grid=True,
-    )
+    scene = RobotScene(window_size=window_size, background="white", axes=True, grid=True,)
 
     scene.add_frame("base", transform=locales["base"])
     scene.add_frame("link1", parent="base", transform=locales["link1"])
     scene.add_frame("link2", parent="link1", transform=locales["link2"])
-    scene.add_frame(
-        "actuator",
-        parent="link2",
-        transform=locales["actuator"],
-    )
+    scene.add_frame("actuator", parent="link2", transform=locales["actuator"],)
 
     # Colores equivalentes a los RGB del ejemplo MATLAB.
-    scene.add_mesh(
-        "Base", mallas["Base"], frame="base", color=(1.0, 1.0, 0.0)
-    )
-    scene.add_mesh(
-        "Link1", mallas["Link1"], frame="link1", color=(1.0, 0.6, 0.0)
-    )
+    scene.add_mesh("Base", mallas["Base"], frame="base", color=(1.0, 1.0, 0.0))
+    scene.add_mesh("Link1", mallas["Link1"], frame="link1", color=(1.0, 0.6, 0.0))
+    scene.add_mesh("Link2", mallas["Link2"], frame="link2", color="lightgray")
 
-    # MATLAB calcula HL2 y carga Link2, pero no dibuja ese STL.
-    if mostrar_link2:
-        scene.add_mesh(
-            "Link2", mallas["Link2"], frame="link2", color="lightgray"
-        )
+    scene.add_mesh("Actuador", mallas["Actuador"], frame="actuator", color=(1.0, 0.8, 0.8),)
 
-    scene.add_mesh(
-        "Actuador",
-        mallas["Actuador"],
-        frame="actuator",
-        color=(1.0, 0.8, 0.8),
-    )
-
-    scene.plotter.show_bounds(
-        bounds=(-0.4, 0.4, -0.4, 0.4, -0.01, 0.15),
-        location="outer",
-    )
+    scene.plotter.show_bounds(bounds=(-0.4, 0.4, -0.4, 0.4, -0.01, 0.15), location="outer",)
 
     if mostrar:
         scene.show()
