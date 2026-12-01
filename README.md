@@ -32,7 +32,7 @@ La inclusión de ambos créditos reconoce la autoría de la toolbox de referenci
 Ejecuta en la terminal:
 
 ```bash
-python pip install simplerobotics
+python -m pip install simplerobotics
 ```
 
 Desde la carpeta raíz del proyecto, donde se encuentra `pyproject.toml`:

@@ -92,6 +92,91 @@ python -m pytest -v
 
 Las pruebas verifican el comportamiento de las funciones y la disponibilidad de los elementos de la API pública. El número de pruebas puede cambiar conforme se incorporen nuevas validaciones.
 
+### 2.5 Uso de Jupyter Notebook
+
+Los notebooks de ejemplo permiten ejecutar el código por celdas y visualizar los resultados de forma interactiva. Para utilizar los ejemplos que muestran escenas 3D con PyVista, es necesario instalar las dependencias adicionales de Jupyter. Estas dependencias son opcionales y no forman parte de los requisitos básicos para utilizar las funciones matemáticas de SimpleRobotics.
+
+**Instalación del entorno:**
+
+Desde una terminal, instala JupyterLab, el kernel de Python y las dependencias de visualización de PyVista:
+
+```bash
+python -m pip install "jupyterlab>=3" ipykernel "pyvista[jupyter]"
+```
+
+Para iniciar JupyterLab, ejecuta:
+
+```bash
+jupyter lab
+```
+
+Si se utiliza Visual Studio Code, instala las extensiones **Python** y **Jupyter**. Después, abre el archivo `.ipynb` y selecciona, mediante el selector de kernel situado en la parte superior derecha, el mismo entorno de Python en el que se instalaron las dependencias.
+
+**Comprobar el intérprete y PyVista:**
+
+Ejecuta la siguiente celda para verificar qué intérprete está utilizando el notebook y qué versión de PyVista está cargada:
+
+```python
+import sys
+import pyvista as pv
+
+print("Intérprete de Python:", sys.executable)
+print("Versión de PyVista:", pv.__version__)
+```
+
+La ruta del intérprete debe corresponder al entorno donde se instalaron las dependencias. Si se instalaron paquetes mientras Jupyter estaba abierto, reinicia el kernel y vuelve a ejecutar las celdas.
+
+**Comprobar la visualización 3D:**
+
+Antes de ejecutar un ejemplo completo, se puede comprobar que el backend interactivo de PyVista funciona mediante una esfera de prueba:
+
+```python
+pv.Sphere().plot(jupyter_backend="trame")
+```
+
+Si se muestra la esfera dentro del notebook y es posible interactuar con la vista, la configuración básica de PyVista con Trame está funcionando.
+
+**Comprobar la ubicación de los modelos STL:**
+
+En los ejemplos que utilizan archivos STL, también es importante verificar que la ruta de la carpeta de modelos sea correcta. Después de definir la variable `carpeta_stl` en el notebook, ejecuta:
+
+```python
+from pathlib import Path
+
+print("Directorio de trabajo:", Path.cwd())
+print("Carpeta de modelos:", carpeta_stl.resolve())
+print("¿Existe la carpeta?:", carpeta_stl.is_dir())
+
+if carpeta_stl.is_dir():
+    modelos_stl = [
+        archivo.name for archivo in carpeta_stl.iterdir()
+        if archivo.is_file() and archivo.suffix.lower() == ".stl"
+    ]
+else:
+    modelos_stl = []
+
+print("Modelos STL encontrados:", modelos_stl)
+```
+
+Si la carpeta no existe o no aparecen los modelos esperados, revisa el directorio desde el que se abrió el notebook y ajusta la ruta utilizada para localizar los archivos STL.
+
+**Nota sobre Matplotlib:**
+
+El comando `%matplotlib widget` requiere el paquete adicional `ipympl`. Instálalo únicamente cuando un notebook utilice ese backend interactivo de Matplotlib:
+
+```bash
+python -m pip install ipympl
+```
+
+Este paquete no es necesario para los ejemplos que utilizan exclusivamente el visor 3D de PyVista.
+
+**Recursos de apoyo:**
+
+- [Video: Getting Started with Jupyter Notebooks in VS Code](https://www.youtube.com/watch?v=suAkMeWJ1yE).
+- [Documentación oficial de instalación de Jupyter](https://jupyter.org/install).
+- [Jupyter Notebooks en Visual Studio Code](https://code.visualstudio.com/docs/datascience/jupyter-notebooks).
+- [Configuración del backend Trame de PyVista](https://docs.pyvista.org/user-guide/jupyter/trame.html).
+
 ## 3. Estructura del Proyecto
 
 El código fuente está estructurado de la siguiente manera:
